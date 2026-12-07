@@ -54,9 +54,11 @@ Tenemos un servicio pequeño (FastAPI) que corre en AWS detrás de un balanceado
 
 ## Cómo se lo pedimos a la IA
 
-Pedido que usamos: PEDIDO REAL
+Pedido que usamos: Le pedimos a la IA que nos armara en orden el plan de lo que faltaba del Hito 3, qué hacía cada integrante y los comandos de rama y PR para cada tarjeta del ADR. La IA redactó el contenido de las tablas a partir del borrador del curso y de los archivos del repositorio; nosotros ejecutamos los comandos, revisamos cada PR y lo aprobó la otra persona.
 
-Una cosa que corregimos de su respuesta: CORRECCION REAL
+Una cosa que corregimos de su respuesta: Un bloque de la IA subió texto de ejemplo al ADR y se unió a main antes de revisarlo (PR 15); lo detectamos con una búsqueda de texto y lo corregimos en un PR nuevo. Además, la IA mencionó un script que nunca nos llegó y lo reemplazamos por bloques de comandos para pegar.
+
+Revisión de la plantilla con la lista de la guía: no hay NAT Gateway; no hay región fija (usa la del stack); infra/servicio.yaml no tiene comodines en IAM; lo único abierto a 0.0.0.0/0 es el puerto 80 del ALB, y las tareas solo aceptan el puerto 8000 desde el ALB. Lo que anotamos: el RolCloudFormation usa ec2:*, elasticloadbalancing:*, ecs:* y logs:* sobre todos los recursos; es aceptable en el laboratorio, pero en producción habría que acotarlo.
 
 ## Consecuencias
 
