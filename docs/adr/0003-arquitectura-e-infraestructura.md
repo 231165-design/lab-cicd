@@ -15,6 +15,12 @@ Estado: propuesto · Autores: 231165-design, charlie-1-9 · Fecha: 2026-12-07
 
 | # | Decisión | Tipo | Puerta | Quién decide | Qué costaría cambiarla |
 |---|---|---|---|---|---|
+| 10 | CI en cada PR: cfn-lint, docker build y prueba de humo en /health | Ambas | Dos vías | Equipo | Bajo: editar despliegue.yml |
+| 11 | CD solo con push a main y solo si el CI pasó | Ambas | Dos vías | Equipo | Bajo |
+| 12 | Credenciales con OIDC (sin claves de larga duración) y 2 roles: RolPipeline y RolCloudFormation | I | Dos vías, pero es la decisión de seguridad más difícil de deshacer sin riesgo | Equipo y quien administra la cuenta AWS | Medio: usar claves implicaría guardar un secreto que no vence |
+| 13 | main protegida: PR obligatorio, 1 aprobación de otra persona y check revisar | I | Dos vías | Dueño del repositorio | Bajo |
+| 14 | Etiqueta de imagen = 7 primeros caracteres del commit | Ambas | Dos vías | Equipo | Bajo: permite volver a una versión exacta |
+| 15 | Repositorio público (para que las reglas de main funcionen en la cuenta gratuita) | I | Dos vías, con riesgo: lo publicado queda visible | Dueño del repositorio | Bajo, pero nada que dé acceso debe estar en el repositorio |
 
 ## Las «ambas», partidas
 
