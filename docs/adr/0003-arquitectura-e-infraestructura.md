@@ -10,6 +10,15 @@ Estado: propuesto · Autores: 231165-design, charlie-1-9 · Fecha: 2026-12-07
 
 | # | Decisión | Tipo | Puerta | Quién decide | Qué costaría cambiarla |
 |---|---|---|---|---|---|
+| 1 | Servicio HTTP sin estado propio, replicable (varias réplicas iguales) | A | Dos vías al inicio; una vía cuando hay clientes que dependen del contrato | Equipo | Medio: hay que mover el estado fuera de la réplica |
+| 2 | El contador vive en la memoria de cada réplica; con REDIS_URL pasa a un almacén compartido | Ambas | Dos vías | Equipo | Bajo: es una variable de entorno, pero hay que desplegar un Redis |
+| 3 | Contrato de la API: GET / y GET /health devuelven JSON con la versión | A | Una vía (los clientes y el balanceador dependen de él) | Equipo | Alto: rompe a quien consuma la API |
+| 4 | Contenedor Docker (Python slim, usuario no administrador) | Ambas | Dos vías | Equipo | Bajo: cambiar el Dockerfile y reconstruir |
+| 5 | Cómputo: ECS Fargate con 2 tareas (sin servidores propios) | I | Dos vías | Equipo | Medio: reescribir la plantilla de infra/ |
+| 6 | Balanceador ALB con health check en /health | Ambas | Dos vías | Equipo | Bajo: cambiar la plantilla |
+| 7 | Región us-east-2 (Ohio) | I | Dos vías, con costo si hay datos | Equipo y política de la cuenta | Medio: cambia la URL y hay que recrear todo |
+| 8 | Red: VPC sin NAT Gateway, tareas con IP pública | I | Dos vías | Equipo | Bajo en código; un NAT cuesta US$ 0.045 por hora |
+| 9 | Despliegue gradual con DeploymentCircuitBreaker (vuelve a la versión anterior si la nueva no arranca sana) | Ambas | Dos vías | Equipo | Bajo |
 
 ### Del pipeline
 
