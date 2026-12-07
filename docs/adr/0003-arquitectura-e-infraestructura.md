@@ -4,6 +4,8 @@ Estado: propuesto · Autores: 231165-design, charlie-1-9 · Fecha: 2026-12-07
 
 ## Contexto
 
+Tenemos un servicio pequeño (FastAPI) que corre en AWS detrás de un balanceador. Antes lo subíamos a mano (docker push y clics en la consola). Ahora la infraestructura está descrita en una plantilla de CloudFormation (infra/servicio.yaml) y el despliegue lo hace un pipeline de GitHub Actions al unir un PR a main, sin claves de AWS guardadas (OIDC). Este ADR separa qué decisiones son de arquitectura (A), cuáles de infraestructura (I) y cuáles son ambas, y dice quién puede revertir cada una.
+
 ## Tabla de decisiones
 
 ### Del sistema
@@ -52,6 +54,16 @@ Estado: propuesto · Autores: 231165-design, charlie-1-9 · Fecha: 2026-12-07
 
 ## Cómo se lo pedimos a la IA
 
+Pedido que usamos: ESCRIBE AQUI EL PEDIDO REAL A LA IA
+
+Una cosa que corregimos de su respuesta: ESCRIBE AQUI UNA COSA QUE CORREGISTE DE SU RESPUESTA
+
 ## Consecuencias
+
+- Todo lo que define el sistema está en git, así que el entorno se puede borrar y recrear sin miedo.
+- La URL del ALB cambia al recrear el stack: si un frontend o un envío apunta a esa URL, el enlace se rompe. Si hace falta una URL estable, hay que decidirlo ahora.
+- El contador en memoria se pierde al recrear o al cambiar de réplica; para sobrevivir necesita un almacén externo (dónde vive el dato es decisión de arquitectura; desplegarlo es de infraestructura).
+- Un PR roto lo detiene primero el CI, que es más barato; el circuit breaker de ECS es la segunda red de seguridad.
+- Costo aproximado con el stack encendido: US$ 0.075 por hora; olvidado 30 días, unos US$ 55.
 
 ## Evidencia
