@@ -69,3 +69,11 @@ Revisión de la plantilla con la lista de la guía: no hay NAT Gateway; no hay r
 - Costo aproximado con el stack encendido: US$ 0.075 por hora; olvidado 30 días, unos US$ 55.
 
 ## Evidencia
+
+- Plantilla: https://github.com/231165-design/lab-cicd/blob/main/infra/servicio.yaml
+- Workflow: https://github.com/231165-design/lab-cicd/blob/main/.github/workflows/despliegue.yml
+- Tablero del proyecto: https://github.com/users/231165-design/projects/3
+- PR 3: CI en verde, aprobado y unido. https://github.com/231165-design/lab-cicd/pull/3
+- PR 4: /health roto a propósito; el CI lo detuvo en la prueba de humo y no se unió. https://github.com/231165-design/lab-cicd/pull/4
+- PR del ADR: 11 (esqueleto), 12 (tabla del pipeline), 13 (tabla del sistema), 14 (ambas y dónde corre), 15 (contexto y consecuencias), 16 (pedido a la IA y revisión).
+- Recrear desde git: al unir el PR 11 a main, el pipeline volvió a crear todo el stack lab-iac sin pasos manuales. Tiempo medido: 5m28s.
