@@ -33,7 +33,22 @@ Estado: propuesto · Autores: 231165-design, charlie-1-9 · Fecha: 2026-12-07
 
 ## Las «ambas», partidas
 
+| Decisión | La promesa (queda en el ADR) | El número o la configuración (queda en infra/ o en el workflow) |
+|---|---|---|
+| Disponibilidad | El servicio sigue respondiendo aunque una réplica caiga o una versión nueva falle | 2 tareas en infra/servicio.yaml; DeploymentCircuitBreaker activado; health check de /health en el ALB |
+| Estado compartido | El contador no debe depender de una sola réplica | Variable REDIS_URL (hoy sin Redis desplegado) |
+| Calidad antes de desplegar | Un cambio que rompe el servicio no llega a producción | Prueba de humo en .github/workflows/despliegue.yml y regla de main en el ruleset |
+| Trazabilidad | Siempre sabemos qué código corre | Etiqueta del commit en ECR y versión en la respuesta de GET / |
+
 ## Dónde corre cada pieza
+
+| Pieza | Dónde corre | Por qué |
+|---|---|---|
+| Código y pipeline | GitHub (repositorio y runners de GitHub Actions) | Evita construir en la laptop y en la red del aula |
+| Imagen del servicio | Amazon ECR, repositorio lab-fallas, us-east-2 | Fuera del stack: sobrevive al borrado del entorno |
+| Servicio | ECS Fargate (2 tareas) detrás de un ALB, us-east-2 | Sin administrar servidores |
+| Permisos de despliegue | IAM (stack github-oidc), us-east-2 | Se crea una vez a mano y se reutiliza |
+| Lo que corre fuera de AWS | GitHub (repositorio, Actions, Projects) | Es parte del proceso, no del servicio |
 
 ## Cómo se lo pedimos a la IA
 
