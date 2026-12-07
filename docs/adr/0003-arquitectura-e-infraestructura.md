@@ -54,9 +54,9 @@ Tenemos un servicio pequeño (FastAPI) que corre en AWS detrás de un balanceado
 
 ## Cómo se lo pedimos a la IA
 
-Pedido que usamos: ESCRIBE AQUI EL PEDIDO REAL A LA IA
+Pedido que usamos: PEDIDO REAL
 
-Una cosa que corregimos de su respuesta: ESCRIBE AQUI UNA COSA QUE CORREGISTE DE SU RESPUESTA
+Una cosa que corregimos de su respuesta: CORRECCION REAL
 
 ## Consecuencias
 
